@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:10,000
+Strasbourg, 1518. A hot summer settles over the city.
+
+2
+00:00:10,000 --> 00:00:20,000
+Later accounts name a woman called Frau Troffea. Her story is difficult to verify.
+
+3
+00:00:20,000 --> 00:00:30,000
+More people joined. The scale of the outbreak remains uncertain.
+
+4
+00:00:30,000 --> 00:00:40,000
+City authorities struggled to understand what was happening.
+
+5
+00:00:40,000 --> 00:00:50,000
+Some blamed Saint Vitus. Others searched for a physical explanation.
+
+6
+00:00:50,000 --> 00:01:00,000
+Centuries later, the cause remains unresolved.
