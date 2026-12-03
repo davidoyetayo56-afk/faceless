@@ -24,3 +24,5 @@ npm run render
 Every push to `main` runs the **Render documentary** GitHub Actions workflow. When it completes, download `dancing-plague-1518-mp4` from the run's Artifacts section. Manual runs are available under Actions → Render documentary → Run workflow.
 
 The first cut currently contains animated visuals and captions. Recorded narration, music and final sound design are not included yet. Historical claims are qualified where the surviving evidence is uncertain.
+
+The render workflow uses a clean npm install so it does not require a committed lockfile.
