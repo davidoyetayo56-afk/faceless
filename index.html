@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080a0e"><meta name="description" content="A cinematic interactive documentary experience about the Unabomber investigation.">
+<title>THE UNABOMBER — A Documentary</title>
+<style>
+:root{color-scheme:dark;--bg:#080a0e;--panel:#11151c;--line:#29313d;--muted:#9aa4b2;--accent:#d6a65b}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:#f1f0ec;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}body{overflow:hidden}#stage{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 25%,rgba(0,0,0,.38) 100%),linear-gradient(0deg,rgba(4,6,10,.95),transparent 55%,rgba(4,6,10,.35))}
+header{position:fixed;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:clamp(14px,3vw,28px);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#c6cbd2}.brand{font-weight:800}.status{color:var(--accent)}
+main{position:fixed;z-index:2;left:clamp(18px,7vw,100px);right:clamp(18px,7vw,100px);top:17%;max-width:850px;pointer-events:none}.eyebrow{font-size:11px;letter-spacing:.28em;color:var(--accent);text-transform:uppercase;margin-bottom:18px}h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(42px,8.5vw,104px);line-height:.94;letter-spacing:-.055em;margin:0 0 22px;max-width:800px;text-wrap:balance}.dek{font-size:clamp(14px,1.8vw,19px);line-height:1.65;color:#c0c5cc;max-width:620px}.chapter{margin-top:24px;color:#8993a1;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.controls{position:fixed;z-index:4;left:0;right:0;bottom:0;padding:18px clamp(14px,4vw,48px) max(18px,env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(5,7,10,.98),rgba(5,7,10,.75),transparent)}.progress{height:3px;background:#343a43;border-radius:5px;overflow:hidden;margin-bottom:15px}.progress>i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}.controlrow{display:flex;align-items:center;gap:10px}.controlrow button,.chapterselect{background:#141922;border:1px solid #303846;color:#f4f2ed;border-radius:999px;padding:11px 16px;font-size:12px;cursor:pointer}.controlrow button.primary{background:var(--accent);border-color:var(--accent);color:#111}.controlrow button:focus-visible,.chapterselect:focus-visible{outline:2px solid white;outline-offset:3px}.time{font-variant-numeric:tabular-nums;color:#aab1ba;font-size:11px;margin-left:auto}.chapterselect{max-width:42vw}.hint{color:#7f8996;font-size:10px;letter-spacing:.08em;margin-top:12px}.caption{position:fixed;z-index:3;left:8%;right:8%;bottom:116px;text-align:center;color:white;font-size:clamp(13px,2vw,18px);line-height:1.45;text-shadow:0 2px 12px #000;pointer-events:none}
+@media(max-width:600px){main{top:19%}.controlrow{gap:6px;flex-wrap:wrap}.controlrow button{padding:10px 13px}.time{margin-left:0}.chapterselect{max-width:100%;flex:1}.hint{display:none}.caption{bottom:150px}}
+</style>
+</head>
+<body>
+<div id="stage"></div><div class="vignette"></div>
+<header><div class="brand">NIGHT FILES <span style="color:var(--accent)">/</span> DOCUMENTARY</div><div class="status">INTERACTIVE EDITION · 01</div></header>
+<main><div class="eyebrow" id="eyebrow">A 17-year investigation</div><h1 id="heading">THE<br>UNABOMBER</h1><p class="dek" id="dek">How an elusive domestic terrorist investigation became one of the most consequential manhunts in modern American history.</p><div class="chapter" id="chapter">PROLOGUE — THE SHADOW</div></main>
+<div class="caption" id="caption" aria-live="polite"></div>
+<section class="controls" aria-label="Documentary controls"><div class="progress"><i id="bar"></i></div><div class="controlrow"><button class="primary" id="play">▶ Play</button><button id="back">↶ 10s</button><button id="next">Next chapter →</button><select class="chapterselect" id="chapters" aria-label="Choose chapter"></select><span class="time" id="time">00:00 / 12:00</span><button id="full">⛶</button></div><div class="hint">SPACE Play/Pause · ←/→ Navigate · Full-screen works best on mobile</div></section>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js';
+const chapters=[
+{tag:'A 17-year investigation',title:'THE<br>UNABOMBER',dek:'How an elusive domestic terrorist investigation became one of the most consequential manhunts in modern American history.',name:'PROLOGUE — THE SHADOW',duration:65,caption:'For years, an unknown attacker left investigators with fragments, uncertainty and a growing national mystery.',scene:0},
+{tag:'Chapter 01 · 1978',title:'A pattern<br>emerges.',dek:'A series of attacks begins in the United States. Investigators struggle to identify a person, motive or consistent lead.',name:'THE FIRST CLUES',duration:75,caption:'The investigation crosses jurisdictions. Evidence is examined, compared and re-examined as the case grows.',scene:1},
+{tag:'Chapter 02 · The investigation',title:'A name<br>without a face.',dek:'The FBI coordinates a complex investigation, connecting cases and studying the limited evidence available.',name:'A NATIONWIDE SEARCH',duration:75,caption:'The challenge is not simply finding a suspect. It is recognising which details genuinely connect the cases.',scene:2},
+{tag:'Chapter 03 · The manifesto',title:'Words in<br>the spotlight.',dek:'A lengthy ideological essay is sent to major media organisations. Its publication creates a new and difficult decision.',name:'THE PUBLICATION DECISION',duration:75,caption:'Authorities weigh the public interest against the risks of amplifying the author’s message.',scene:3},
+{tag:'Chapter 04 · Recognition',title:'A family<br>connection.',dek:'A reader recognises similarities between the published writing and language used by someone he knows.',name:'THE BREAKTHROUGH',duration:75,caption:'The tip gives investigators a new direction. Linguistic clues are assessed alongside independent evidence.',scene:4},
+{tag:'Chapter 05 · The search',title:'Evidence<br>converges.',dek:'Investigators work to corroborate the tip and establish whether the suspected identity fits the evidence.',name:'BUILDING THE CASE',duration:75,caption:'A persuasive theory is not enough. Investigators seek corroboration before taking action.',scene:5},
+{tag:'Chapter 06 · 1996',title:'The arrest.',dek:'The investigation reaches its decisive moment in rural Montana, bringing a long search to an end.',name:'THE SEARCH ENDS',duration:75,caption:'After years of uncertainty, the suspect is taken into custody and the case enters a new phase.',scene:6},
+{tag:'Chapter 07 · Aftermath',title:'The courtroom.',dek:'The legal process establishes responsibility and brings the criminal proceedings to a conclusion.',name:'ACCOUNTABILITY',duration:75,caption:'The case raises lasting questions about violence, ideology, investigative persistence and public safety.',scene:7},
+{tag:'Epilogue',title:'The case<br>and its legacy.',dek:'The story is remembered not as a triumph of one clue, but as an example of patient, collaborative investigation.',name:'EPILOGUE — WHAT REMAINS',duration:65,caption:'The human consequences endured long after the search ended. The investigation became a landmark in modern law enforcement.',scene:8}
+];
+let idx=0,elapsed=0,playing=false,last=performance.now();
+const $=id=>document.getElementById(id),select=$('chapters');
+chapters.forEach((c,i)=>{const o=document.createElement('option');o.value=i;o.textContent=c.name;select.append(o)});
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x080a0e);scene.fog=new THREE.FogExp2(0x080a0e,.035);
+const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,100);camera.position.set(0,1.2,8);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;$('stage').append(renderer.domElement);
+scene.add(new THREE.AmbientLight(0x8792a2,.7));const key=new THREE.PointLight(0xc28b4b,22,24);key.position.set(2,4,4);scene.add(key);const rim=new THREE.PointLight(0x314b6b,18,20);rim.position.set(-5,1,-2);scene.add(rim);
+const group=new THREE.Group();scene.add(group);
+const mat=(color,metalness=0,roughness=.65)=>new THREE.MeshStandardMaterial({color,metalness,roughness});
+const gold=mat(0x9b713d,.65,.32),dark=mat(0x171d27,.35,.55),paper=mat(0x77736b,0,.9);
+const sphere=new THREE.Mesh(new THREE.IcosahedronGeometry(1.5,2),dark);sphere.position.set(0,.2,-1);group.add(sphere);
+const wire=new THREE.Mesh(new THREE.IcosahedronGeometry(1.54,2),new THREE.MeshBasicMaterial({color:0xb88a50,wireframe:true,transparent:true,opacity:.28}));wire.position.copy(sphere.position);group.add(wire);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(2.25,.008,8,160),gold);ring.rotation.x=1.12;ring.position.z=-1;group.add(ring);
+const particles=new THREE.Group();group.add(particles);for(let i=0;i<280;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.012+Math.random()*.018,5,5),new THREE.MeshBasicMaterial({color:i%4?0x7b8798:0xc49a60,transparent:true,opacity:.55}));p.position.set((Math.random()-.5)*15,(Math.random()-.5)*9,-Math.random()*8);particles.add(p)}
+const bars=new THREE.Group();group.add(bars);for(let i=0;i<14;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(.035,.3+Math.random()*1.7,.035),gold);b.position.set(-5+i*.72,-1.8,-2-Math.random()*2);bars.add(b)}
+function setChapter(n){idx=(n+chapters.length)%chapters.length;elapsed=0;const c=chapters[idx];$('eyebrow').textContent=c.tag;$('heading').innerHTML=c.title;$('dek').textContent=c.dek;$('chapter').textContent=c.name;$('caption').textContent=c.caption;select.value=idx;updateUI()}
+function updateUI(){const c=chapters[idx],p=Math.min(1,elapsed/c.duration);$('bar').style.width=(p*100)+'%';$('time').textContent=fmt(elapsed)+' / '+fmt(c.duration);$('play').textContent=playing?'Ⅱ Pause':'▶ Play'}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')}
+function tick(now){requestAnimationFrame(tick);const dt=Math.min(.05,(now-last)/1000);last=now;if(playing){elapsed+=dt;if(elapsed>=chapters[idx].duration){if(idx<chapters.length-1)setChapter(idx+1);else{playing=false;elapsed=chapters[idx].duration}}updateUI()}group.rotation.y+=dt*(playing?.08:.018);wire.rotation.y-=dt*.025;ring.rotation.z+=dt*.018;particles.rotation.y+=dt*.006;camera.position.x=Math.sin(now*.00015)*.22;camera.lookAt(0,0,-1);renderer.render(scene,camera)}
+requestAnimationFrame(tick);
+$('play').onclick=()=>{playing=!playing;updateUI()};$('back').onclick=()=>{elapsed=Math.max(0,elapsed-10);updateUI()};$('next').onclick=()=>setChapter(idx+1);select.onchange=()=>setChapter(Number(select.value));$('full').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();playing=!playing;updateUI()}if(e.key==='ArrowRight')setChapter(idx+1);if(e.key==='ArrowLeft')setChapter(idx-1)});
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+setChapter(0);updateUI();
+</script>
+</body></html>
